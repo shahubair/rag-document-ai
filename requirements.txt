@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+langchain
+langchain-groq
+langchain-huggingface
+faiss-cpu
+pypdf
+python-dotenv
+python-multipart
