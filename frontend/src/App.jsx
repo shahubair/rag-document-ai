@@ -18,7 +18,7 @@ function App() {
     setAnswer(''); // Clear old answers
     
     try {
-      const res = await fetch('http://127.0.0.1:8000/upload', {
+      const res = await fetch('https://shahubair-rag-document-ai.hf.space/upload', {
         method: 'POST',
         body: formData // Note: Do not set Content-Type header manually when using FormData
       });
@@ -40,7 +40,7 @@ function App() {
     setAnswer('');
     
     try {
-      const res = await fetch('http://127.0.0.1:8000/chat', {
+      const res = await fetch('https://shahubair-rag-document-ai.hf.space/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question })
