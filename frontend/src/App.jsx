@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import axios from 'axios'; // Using the tool you imported!
 
 function App() {
   const [question, setQuestion] = useState('')
@@ -6,7 +7,7 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [uploadStatus, setUploadStatus] = useState('')
 
-  // NEW: Function to handle file uploads
+  // Updated: File Upload using Axios
   const handleFileUpload = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -15,41 +16,33 @@ function App() {
     formData.append('file', file);
     
     setUploadStatus('⏳ Uploading and processing document...');
-    setAnswer(''); // Clear old answers
+    setAnswer(''); 
     
     try {
-      const res = await fetch('https://shahubair-rag-document-ai.hf.space/upload', {
-        method: 'POST',
-        body: formData // Note: Do not set Content-Type header manually when using FormData
-      });
-      
-      if (res.ok) {
-        setUploadStatus('✅ Document ready! Ask a question below.');
-      } else {
-        setUploadStatus('⚠️ Failed to process document.');
-      }
+      // Axios handles the method and response check automatically
+      await axios.post('https://shahubair-rag-document-ai.hf.space/upload', formData);
+      setUploadStatus('✅ Document ready! Ask a question below.');
     } catch (error) {
-      setUploadStatus("⚠️ Error connecting to the backend.");
+      console.error(error);
+      setUploadStatus("⚠️ Error: Backend might be sleeping or unreachable.");
     }
   }
 
-  // OLD: Chat function (remains the same)
+  // Updated: Chat function using Axios
   const askQuestion = async () => {
     if (!question) return;
     setLoading(true);
     setAnswer('');
     
     try {
-      const res = await fetch('https://shahubair-rag-document-ai.hf.space/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question })
+      const res = await axios.post('https://shahubair-rag-document-ai.hf.space/chat', { 
+        question 
       });
-      
-      const data = await res.json();
-      setAnswer(data.answer);
+      // Axios puts the result in 'data', no need for .json()
+      setAnswer(res.data.answer);
     } catch (error) {
-      setAnswer("⚠️ Error connecting to the Python backend.");
+      console.error(error);
+      setAnswer("⚠️ Error connecting to the AI backend.");
     }
     
     setLoading(false);
@@ -60,7 +53,6 @@ function App() {
       <h1 style={{ color: '#333' }}>📄 RAG Document Intelligence</h1>
       <p style={{ color: '#666' }}>Upload a PDF, then ask the AI questions about it.</p>
       
-      {/* NEW: File Upload UI */}
       <div style={{ marginBottom: '20px', padding: '15px', backgroundColor: '#e9ecef', borderRadius: '8px' }}>
         <input 
           type="file" 
@@ -68,7 +60,15 @@ function App() {
           onChange={handleFileUpload} 
           style={{ marginBottom: '10px' }}
         />
-        {uploadStatus && <div style={{ fontSize: '14px', fontWeight: 'bold', color: uploadStatus.includes('✅') ? 'green' : '#d9534f' }}>{uploadStatus}</div>}
+        {uploadStatus && (
+          <div style={{ 
+            fontSize: '14px', 
+            fontWeight: 'bold', 
+            color: uploadStatus.includes('✅') ? 'green' : '#d9534f' 
+          }}>
+            {uploadStatus}
+          </div>
+        )}
       </div>
 
       <textarea 
@@ -82,7 +82,8 @@ function App() {
           padding: '15px',
           borderRadius: '8px',
           border: '1px solid #ccc',
-          fontSize: '16px'
+          fontSize: '16px',
+          boxSizing: 'border-box'
         }}
       />
       <br/>
@@ -97,7 +98,8 @@ function App() {
           borderRadius: '6px',
           cursor: loading ? 'not-allowed' : 'pointer',
           fontSize: '16px',
-          fontWeight: 'bold'
+          fontWeight: 'bold',
+          width: '100%'
         }}
       >
         {loading ? 'Analyzing Document...' : 'Ask AI'}
@@ -113,11 +115,11 @@ function App() {
           lineHeight: '1.6'
         }}>
           <strong style={{ color: '#007BFF' }}>AI Response:</strong>
-          <p style={{ marginTop: '10px', color: '#333' }}>{answer}</p>
+          <p style={{ marginTop: '10px', color: '#333', whiteSpace: 'pre-wrap' }}>{answer}</p>
         </div>
       )}
     </div>
   )
 }
 
-export default App
+export default App;
