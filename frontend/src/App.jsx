@@ -50,7 +50,7 @@ function App() {
 
   return (
     <div style={{ padding: '40px', fontFamily: 'system-ui, sans-serif', maxWidth: '700px', margin: '0 auto' }}>
-      <h1 style={{ color: '#333' }}>📄 RAG Document Intelligence</h1>
+      <h1 style={{ color: '#333' }}>📄 RAG Document Intelligence version 2</h1>
       <p style={{ color: '#666' }}>Upload a PDF, then ask the AI questions about it.</p>
       
       <div style={{ marginBottom: '20px', padding: '15px', backgroundColor: '#e9ecef', borderRadius: '8px' }}>
