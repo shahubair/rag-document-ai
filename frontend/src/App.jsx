@@ -20,7 +20,7 @@ function App() {
     
     try {
       // Axios handles the method and response check automatically
-      await axios.post('https://shahubair-rag-document-ai.hf.space/--/upload', formData);
+      await axios.post('https://shahubair-rag-document-ai.hf.space/upload', formData);
       setUploadStatus('✅ Document ready! Ask a question below.');
     } catch (error) {
       console.error(error);
@@ -35,7 +35,7 @@ function App() {
     setAnswer('');
     
     try {
-      const res = await axios.post('https://shahubair-rag-document-ai.hf.space/--/chatt', { 
+      const res = await axios.post('https://shahubair-rag-document-ai.hf.space/chat', { 
         question 
       });
       // Axios puts the result in 'data', no need for .json()
