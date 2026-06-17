@@ -2,7 +2,7 @@ LIVE WORKING URL:https://rag-document-ai.vercel.app/
 RAG Document Intelligence
 An end-to-end Retrieval-Augmented Generation (RAG) application that allows users to upload PDF documents and have a real-time conversation with the content using AI.
 
-🚀 Project Overview
+🚀 Project Overview:
 This project consists of a decoupled architecture with a React frontend and a FastAPI backend, bridging the gap between local document processing and cloud-based LLM inference.
 
 🛠️ The Tech Stack
