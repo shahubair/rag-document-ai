@@ -8,7 +8,7 @@ This project consists of a decoupled architecture with a React frontend and a Fa
 🛠️ The Tech Stack
 Frontend: React.js, Vite, Axios (deployed on Vercel).
 
-Backend: FastAPI, Python (deployed on Hugging Face Spaces).
+Backend: FastAPI, Python (deployed on Hugging Face Spaces)
 
 AI Orchestration: LangChain.
 
