@@ -1,58 +1,48 @@
-LIVE WORKING URL:https://rag-document-ai.vercel.app/
-RAG Document Intelligence
-An end-to-end Retrieval-Augmented Generation (RAG) application that allows users to upload PDF documents and have a real-time conversation with the content using AI.
+# RAG Document Intelligence
 
-🚀 Project Overview:
-This project consists of a decoupled architecture with a React frontend and a FastAPI backend, bridging the gap between local document processing and cloud-based LLM inference.
+This project is separated into two independently runnable applications:
 
-🛠️ The Tech Stack
-Frontend: React.js, Vite, Axios (deployed on Vercel).
+- `frontend/` - React + Vite user interface
+- `backend/` - FastAPI RAG API
 
-Backend: FastAPI, Python (deployed on Hugging Face Spaces)
+## Local setup
 
-AI Orchestration: LangChain.
+### 1. Configure the backend
 
-LLM: Llama 3.1 (via Groq Cloud API).
+Copy `backend/.env.example` to `backend/.env`, then set `GROQ_API_KEY`.
 
-Vector Database: FAISS (Facebook AI Similarity Search).
+```powershell
+cd D:\RAGMODEL\backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+```
 
-Embeddings: HuggingFace (all-MiniLM-L6-v2).
+The backend health endpoint is `http://127.0.0.1:8000/health`.
 
-🏗️ Architecture & Workflow
-Ingestion: User uploads a PDF through the React interface.
+### 2. Start the frontend
 
-Processing: The backend receives the file, chunks the text using RecursiveCharacterTextSplitter, and generates vector embeddings.
+In a second terminal:
 
-Storage: Embeddings are stored in a local FAISS index for lightning-fast retrieval.
+```powershell
+cd D:\RAGMODEL\frontend
+npm install
+npm run dev
+```
 
-Retrieval: When a question is asked, the system searches the FAISS index for the top 3 most relevant document chunks.
+Open the URL printed by Vite, normally `http://localhost:5173`.
 
-Generation: The retrieved context and the user's question are sent to Llama 3.1 via Groq to generate a grounded, factual response.
+The frontend uses `VITE_API_URL` when it is set. Otherwise, it connects to
+`http://127.0.0.1:8000`.
 
-💡 Key Challenges & Solutions
-1. Monorepo Deployment
-Problem: Vercel was failing to build because the React app was inside a /frontend subdirectory.
+For example:
 
-Solution: Configured the Root Directory setting in Vercel to frontend, allowing the platform to correctly locate package.json and the build scripts.
+```text
+VITE_API_URL=http://127.0.0.1:8000
+```
 
-2. Cross-Origin Communication (CORS)
-Problem: The frontend was blocked from talking to the backend due to security policies.
+## Usage
 
-Solution: Implemented CORSMiddleware in FastAPI with allow_origins=["*"] to permit secure communication between the Vercel domain and Hugging Face.
-
-3. Environment Variable Management
-Problem: API keys worked locally but failed in the cloud.
-
-Solution: Migrated local .env variables to Hugging Face Secrets to ensure the Groq API key remained secure and accessible during runtime.
-
-4. Efficient API Strategy
-Problem: Standard fetch calls were occasionally failing or hard to debug.
-
-Solution: Switched to Axios for better error handling and cleaner request syntax, specifically ensuring the use of direct Hugging Face API URLs.
-
-📖 Lessons Learned
-Cache Busting: Learned that browser and CDN caching can often hide successful code updates; mastered "Hard Refreshes" and manual redeployments.
-
-Cloud Protocols: Understood the difference between localhost (127.0.0.1) and public HTTPS endpoints for production-ready apps.
-
-Infrastructure: Gained experience in connecting multiple cloud platforms (GitHub -> Vercel -> Hugging Face -> Groq).
+Upload a PDF through the frontend, wait for processing, then ask a question.
+The uploaded PDF replaces `backend/sample.pdf` and rebuilds the local FAISS index.

@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import axios from 'axios'; // Using the tool you imported!
+import axios from 'axios'
+
+const API_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '')
 
 function App() {
   const [question, setQuestion] = useState('')
@@ -20,11 +22,13 @@ function App() {
     
     try {
       // Axios handles the method and response check automatically
-      await axios.post('https://shahubair-rag-document-ai.hf.space/upload', formData);
+      await axios.post(`${API_URL}/upload`, formData);
       setUploadStatus('✅ Document ready! Ask a question below.');
     } catch (error) {
       console.error(error);
-      setUploadStatus("⚠️ Error: Backend might be sleeping or unreachable.");
+      setUploadStatus(
+        `⚠️ Error: ${error.response?.data?.detail || 'Backend might be sleeping or unreachable.'}`
+      )
     }
   }
 
@@ -35,14 +39,16 @@ function App() {
     setAnswer('');
     
     try {
-      const res = await axios.post('https://shahubair-rag-document-ai.hf.space/chat', { 
+      const res = await axios.post(`${API_URL}/chat`, { 
         question 
       });
       // Axios puts the result in 'data', no need for .json()
       setAnswer(res.data.answer);
     } catch (error) {
       console.error(error);
-      setAnswer("⚠️ Error connecting to the AI backend.");
+      setAnswer(
+        `⚠️ ${error.response?.data?.detail || 'Error connecting to the AI backend.'}`
+      )
     }
     
     setLoading(false);
