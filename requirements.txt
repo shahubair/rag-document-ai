@@ -8,3 +8,4 @@ pypdf
 python-dotenv
 python-multipart
 langchain-community
+sentence-transformers
